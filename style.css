@@ -1,0 +1,518 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f0f2f5;
+}
+
+.container {
+    max-width: 1024px;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #041A2E;
+    color: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fff;
+    overflow: hidden;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.main-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.search-bar {
+    max-width: 300px; /* Ukuran search bar dikurangi agar lebih rapat */
+    width: 100%;
+    margin: 0 10px; /* Jarak dari logo ke search bar */
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 8px 8px 40px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0 0 0 10px; /* Jarak dari search bar ke menu navigasi */
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 75px; /* Jarak antar item menu dikurangi agar lebih rapat */
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px; /* Ukuran tulisan menu diperbesar */
+}
+
+.active,
+nav ul li a.active {
+    text-decoration: none !important;
+    text-shadow: none !important; /* kalau mau hilang glowingnya juga */
+}
+
+.login {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+}
+
+.hero-images {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    height: 200px;
+}
+
+.slider-inner {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: slide 15s infinite; /* Animasi diperlambat */
+}
+
+.hero-images img {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Keyframe untuk animasi geser 2 gambar */
+@keyframes slide {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.intro-section {
+    background-color: #082742;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 20px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-text {
+    width: 90%;
+    padding: 10px;
+    background-color: #2e3e5c;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    margin-right: 0px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Transisi untuk efek hover */
+}
+
+.intro-text:hover {
+    transform: scale(1.03); /* Memperbesar kotak */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.5); /* Efek cahaya putih */
+    cursor: pointer;
+}
+
+.intro-text h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.intro-text p {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.intro-logo {
+    width: 40%;
+    text-align: right;
+}
+
+.intro-logo img {
+    max-width: 100%;
+    height: auto;
+}
+
+.contact-info {
+    background-color: #0b1a37;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+}
+
+.contact-item img {
+    height: 20px;
+    width: 20px;
+    margin-right: 8px;
+}
+
+.contact-item span {
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .search-bar {
+        margin: 10px 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+    }
+
+    .hero-images {
+        flex-direction: column;
+    }
+
+    .hero-images img {
+        width: 100%;
+    }
+
+    .intro-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro-text {
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .intro-logo {
+        width: 100%;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-item {
+        margin-bottom: 10px;
+    }
+}
+
+/* ============================= */
+/* === STYLE HALAMAN LOGIN ==== */
+/* ============================= */
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #ffffff; /* luar putih */
+}
+
+/* container umum (beranda & info perusahaan) */
+.container {
+    max-width: 1024px;
+    margin: 0 auto;
+    background-color: #082742;  /* putih */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* container khusus login */
+.container.login-page {
+    background-color: #082742; /* biru */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #041A2E; /* header atas */
+    color: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fff;
+    overflow: hidden;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.main-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 40px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav ul li a.active {
+    text-decoration: underline;
+    text-shadow: 0 0 15px #ffffff;
+}
+
+/* LOGIN BOX */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 70vh;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: #000; /* teks dalam box hitam */
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #041A2E;
+    font-size: 24px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container label {
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.login-container input[type="email"],
+.login-container input[type="password"] {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.login-container input[type="email"]:focus,
+.login-container input[type="password"]:focus {
+    border-color: #1C54BC;
+    outline: none;
+    box-shadow: 0 0 6px rgba(4,26,46,0.4);
+}
+
+.show-pass {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.show-pass input {
+    margin-right: 8px;
+}
+
+.login-container button {
+    background-color: #1C54BC;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.login-container button:hover {
+    background-color: #1C54BC;
+    transform: scale(1.03);
+}
+
+.login-container button:active {
+    transform: scale(0.98);
+}
+
+/* FOOTER */
+footer {
+    background-color: #041A2E; /* footer bawah */
+    color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+    nav ul {
+        flex-direction: column;
+    }
+    nav ul li {
+        margin: 10px 0;
+    }
+    .login-container {
+        padding: 20px;
+    }
+    .login-container h2 {
+        font-size: 20px;
+    }
+    .login-container button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+/* ============================= */
+/* === STYLE HALAMAN INFO ==== */
+/* ============================= */
+
+.company-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px 20px;
+    background-color: #082742;
+}
+
+.company-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: left; /* ✅ ubah ke kiri */
+    padding: 20px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.company-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.company-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    display: block;      /* ✅ biar sejajar kiri */
+    margin-left: 0;      /* ✅ pastikan nempel kiri */
+}
+
+.company-card h3 {
+    font-size: 18px;
+    color: #041A2E;
+    margin-bottom: 8px;
+}
+
+.company-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.company-card .btn {
+    display: inline-block;
+    background-color: #1C54BC;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.company-card .btn:hover {
+    background-color: #163f8e;
+    transform: scale(1.05);
+}
+
+/* === CONTACT INFO FOOTER === */
+.contact-info {
+    background-color: #041A2E;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    text-align: left; /* ✅ biar rata kiri */
+}
